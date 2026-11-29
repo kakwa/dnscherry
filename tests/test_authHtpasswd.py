@@ -3,6 +3,7 @@
 
 import pytest
 import os
+import tempfile
 import cherrypy
 from unittest.mock import MagicMock
 from passlib.apache import HtpasswdFile
@@ -15,7 +16,7 @@ cherrypy.log = MagicMock()
 _ht = HtpasswdFile()
 _ht.set_password('jwatson', 'passwordwatson')
 _ht.set_password('admin', 'adminpass')
-_TMP_HTFILE = os.path.join('/tmp/opencode', 'test_dnscherry_htpasswd')
+_TMP_HTFILE = os.path.join(tempfile.mkdtemp(), 'test_dnscherry_htpasswd')
 _ht.save(_TMP_HTFILE)
 
 
