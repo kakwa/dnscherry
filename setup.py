@@ -82,7 +82,7 @@ setup(
     extras_require={
             'auth_htpasswd': ['passlib'],
             'auth_ldap': ['python-ldap'],
-            'test': ['pytest']
+            'test': ['pytest', 'passlib']
         },
     classifiers=[
             'Development Status :: 3 - Alpha',
